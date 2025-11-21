@@ -59,17 +59,48 @@ const users = [
   { name: "Levi Brooks", image: "https://i.pravatar.cc/500?img=49", profession: "Chef", description: "Creates classic dishes with a modern twist." },
   { name: "Madison James", image: "https://i.pravatar.cc/500?img=50", profession: "Web Designer", description: "Designs responsive and visually appealing websites." }
 ];
+let results = []
+
 const main = document.querySelector("main");
+const searchInput = document.querySelector("input")
 
-let sum = "";
+function mainContent(){
 
-users.forEach(function(elem){
-    sum += `<div class="card">
-            <img src=${elem.image} alt="">
-            <div class="name">${elem.name}</div>
-            <div class="proffesion">${elem.profession}</div>
-            <div class="description">${elem.description}</div>
-        </div>`
+    let sum = "";
+
+    users.forEach(function(elem){
+        sum += `<div class="card">
+                <img src=${elem.image} alt="">
+                <div class="name">${elem.name}</div>
+                <div class="proffesion">${elem.profession}</div>
+                <div class="description">${elem.description}</div>
+            </div>`
+    })
+
+    main.innerHTML = sum;
+}
+mainContent();
+
+
+function searchFunc(){
+  let clutter = ""
+  results.forEach((elem)=>{
+    clutter += `<div class="card">
+                <img src=${elem.image} alt="">
+                <div class="name">${elem.name}</div>
+                <div class="proffesion">${elem.profession}</div>
+                <div class="description">${elem.description}</div>
+              </div>`
+  })
+  main.innerHTML = clutter != "" ? clutter : `<img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjB2cWhqODE4dzNyYjdhc3diYjc2MjB0MjlzcG40YTB2MTR2dG4xOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/eeQx6g2HtCYmQ3Ne7I/giphy.gif" alt="">`;
+}
+
+searchInput.addEventListener("input", (e)=>{
+  results = users.filter((user)=>{
+    return user.name.toLowerCase().startsWith(e.target.value.toLowerCase()) || user.profession.toLowerCase().startsWith(e.target.value.toLowerCase())
+  })
+  main.innerHTML = `<img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExd3U3bWhzMHQyMXNucTJvN3o5NWNxNDlpYnhnZ2twamp3b2hvNGtzdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/WiIuC6fAOoXD2/giphy.gif" alt="">`
+  setTimeout(() => {
+    searchFunc();
+  }, 1000);
 })
-
-main.innerHTML = sum;

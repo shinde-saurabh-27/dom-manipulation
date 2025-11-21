@@ -10,18 +10,57 @@ body, html {
     width: 100%;
 }
 
-main {
+body {
     background-color: black;
+}
+
+header {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+header img{
+    width: 200px;
+    height: 60px;
+    object-fit: cover;
+    object-position: center;
+}
+
+header input{
+    background-color: transparent;
+    padding: 10px 20px;
+    border-radius: 40px;
+    border: 2px solid grey;
+    color: white;
+    width: 50%;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+header input:focus{
+    box-shadow: 2px 2px 15px white, -2px -2px 15px white;
+    border: none;
+}
+
+main {
+    border-top: 1px solid rgba(128, 128, 128, 0.252);
     padding: 20px;
     width: 100%;
     min-height: 100%;
     display: flex;
     align-items: flex-start;
+    justify-content: center;
     gap: 10px;
     flex-wrap: wrap;
 }
 
-main .card {
+.card {
     width: 320px;
     height: 420px;
     background-color: rgb(54, 51, 51);
@@ -33,7 +72,6 @@ main .card {
     justify-content: space-evenly;
     align-items: center;
     text-align: center;
-    flex-grow: 1;
 }
 
 .card img{
